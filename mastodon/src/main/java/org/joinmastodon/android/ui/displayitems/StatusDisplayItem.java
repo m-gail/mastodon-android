@@ -25,6 +25,7 @@ import org.joinmastodon.android.ui.PhotoLayoutHelper;
 import org.joinmastodon.android.ui.photoviewer.PhotoViewerHost;
 import org.joinmastodon.android.ui.text.HtmlParser;
 import org.joinmastodon.android.ui.utils.MediaAttachmentViewController;
+import org.joinmastodon.android.ui.utils.UiUtils;
 import org.joinmastodon.android.ui.viewholders.AccountViewHolder;
 import org.joinmastodon.android.utils.TypedObjectPool;
 
@@ -121,7 +122,8 @@ public abstract class StatusDisplayItem{
 		boolean hideCounts=!GlobalUserPreferences.showInteractionCounts;
 		if((flags & FLAG_NO_HEADER)==0){
 			if(status.reblog!=null){
-				items.add(new ReblogOrReplyLineStatusDisplayItem(parentID, callbacks, context, context.getString(R.string.user_boosted), status.account, R.drawable.ic_repeat_wght700_20px, accountID));
+				String boostedText = UiUtils.formatRelativeTimestamp(context, status.createdAt)+" · "+context.getString(R.string.user_boosted);
+				items.add(new ReblogOrReplyLineStatusDisplayItem(parentID, callbacks, context, boostedText, status.account, R.drawable.ic_repeat_wght700_20px, accountID));
 			}else if(status.inReplyToAccountId!=null && knownAccounts.containsKey(status.inReplyToAccountId) && (flags & FLAG_NO_IN_REPLY_TO)==0){
 				Account account=Objects.requireNonNull(knownAccounts.get(status.inReplyToAccountId));
 				items.add(new ReblogOrReplyLineStatusDisplayItem(parentID, callbacks, context, context.getString(R.string.in_reply_to), account, R.drawable.ic_reply_wght700_20px, accountID));
